@@ -3,11 +3,23 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.ytlite.app'
     compileSdk 34
+    signingConfigs {
+        debug {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'ylite'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
     defaultConfig {
         applicationId 'com.ytlite.app'
         minSdk 23
         targetSdk 34
-        versionCode 1
-        versionName '0.1.0'
+        def run = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
+        versionCode run.toInteger()
+        versionName "0.1.$run"
     }
 }
